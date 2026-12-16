@@ -73,7 +73,7 @@ h1.logo{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(26px
 /* ---------- NOVEL / QUIZ stage ---------- */
 .stage{flex:1;position:relative;overflow:hidden;min-height:0;background-size:cover;background-position:50% 50%;background-repeat:no-repeat}
 .stage:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,4,10,.08),rgba(20,4,10,.34) 78%)}
-.actor{position:absolute;bottom:calc(158px + var(--bottom));width:min(43vw,245px);aspect-ratio:3/4;border-radius:18px;border:3px solid rgba(255,255,255,.88);box-shadow:0 14px 40px rgba(0,0,0,.45);background-size:500% 300%;background-repeat:no-repeat;transition:filter .3s,transform .38s cubic-bezier(.22,1.2,.36,1),bottom .38s cubic-bezier(.22,1.2,.36,1),width .38s cubic-bezier(.22,1.2,.36,1)}
+.actor{position:absolute;bottom:calc(188px + var(--bottom));width:min(43vw,245px);aspect-ratio:3/4;border-radius:18px;border:3px solid rgba(255,255,255,.88);box-shadow:0 14px 40px rgba(0,0,0,.45);background-size:500% 300%;background-repeat:no-repeat;transition:filter .3s,transform .38s cubic-bezier(.22,1.2,.36,1),bottom .38s cubic-bezier(.22,1.2,.36,1),width .38s cubic-bezier(.22,1.2,.36,1)}
 .actor.photo{background-size:cover;background-position:50% 14%}
 #novelYukari{left:4%}
 #novelActor{right:4%}
@@ -86,15 +86,19 @@ h1.logo{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(26px
 @keyframes shake{20%{transform:translateX(-54%)}45%{transform:translateX(-46%)}70%{transform:translateX(-52%)}}
 .heart{position:absolute;color:#ff5c8a;font-size:26px;pointer-events:none;animation:heartup 1.4s ease-out forwards;text-shadow:0 2px 8px rgba(255,255,255,.8);z-index:6}
 @keyframes heartup{to{transform:translateY(-150px) scale(1.5) rotate(14deg);opacity:0}}
-.dialogue{position:absolute;left:10px;right:10px;bottom:calc(10px + var(--bottom));background:rgba(26,5,15,.88);border:1px solid rgba(246,217,226,.5);border-radius:16px;color:#fff;padding:26px 16px 12px;min-height:118px;z-index:4;backdrop-filter:blur(3px)}
+.dlg-wrap{position:absolute;left:10px;right:10px;bottom:calc(10px + var(--bottom));z-index:4;display:flex;flex-direction:column;gap:6px}
+.dialogue{position:relative;background:rgba(26,5,15,.88);border:1px solid rgba(246,217,226,.5);border-radius:16px;color:#fff;padding:24px 16px 14px;backdrop-filter:blur(3px)}
 .nameplate{position:absolute;top:-15px;left:14px;background:linear-gradient(90deg,var(--wine2),#7a1230);border:1px solid var(--gold);color:#fff;font-weight:900;font-size:14.5px;border-radius:999px;padding:5px 16px;letter-spacing:.05em}
-.line-text{font-size:16.5px;line-height:1.75;margin:0;min-height:56px}
+.line-text{font-size:16.5px;line-height:1.75;margin:0;min-height:calc(1.75em * 3);padding-right:20px}
 .line-text.narr{color:#f3d9e2;font-style:italic}
-.dlg-tools{display:flex;gap:6px;justify-content:flex-end;margin-top:6px;flex-wrap:wrap}
-.tool-btn{background:rgba(255,255,255,.12);color:#ffe9f1;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;min-height:36px}
-.next-hint{position:absolute;right:16px;bottom:8px;color:#f6b8cc;animation:bob 1s infinite alternate;font-size:14px}
+.dlg-tools{display:grid;grid-template-columns:repeat(4,1fr);background:rgba(26,5,15,.88);border:1px solid rgba(246,217,226,.5);border-radius:14px;overflow:hidden;backdrop-filter:blur(3px)}
+.tool-btn{background:transparent;color:#ffe9f1;border-radius:0;padding:6px 2px;font-size:12.5px;font-weight:700;min-height:44px;white-space:nowrap;letter-spacing:.02em}
+.tool-btn+.tool-btn{border-left:1px solid rgba(246,217,226,.22)}
+.tool-btn:active{background:rgba(255,255,255,.16)}
+.tool-btn.on{color:#ffe3a8;background:rgba(201,151,63,.22)}
+.next-hint{position:absolute;right:14px;bottom:8px;color:#f6b8cc;animation:bob 1s infinite alternate;font-size:14px;pointer-events:none}
 @keyframes bob{to{transform:translateY(3px)}}
-.branch{position:absolute;left:12px;right:12px;bottom:calc(158px + var(--bottom));display:grid;gap:9px;z-index:5}
+.branch{position:absolute;left:12px;right:12px;bottom:calc(197px + var(--bottom));display:grid;gap:9px;z-index:5}
 .branch button{background:rgba(255,248,238,.96);border:2px solid var(--gold);color:var(--wine);font-weight:900;font-size:15.5px;border-radius:14px;padding:13px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 /* quiz */
 .quiz-panel{position:absolute;left:10px;right:10px;bottom:calc(10px + var(--bottom));z-index:4;background:rgba(255,250,242,.97);border:2px solid var(--gold);border-radius:18px;padding:14px;max-height:72%;overflow-y:auto;box-shadow:0 14px 40px rgba(0,0,0,.4)}
@@ -188,10 +192,10 @@ button:active{transform:scale(.96);filter:brightness(1.14);transition-duration:.
 .mode-btn:active,.card:active,.choice:active{transform:scale(.965)}
 .screen.on{animation:screenIn .42s cubic-bezier(.22,1.15,.36,1)}
 @keyframes screenIn{from{opacity:0;transform:translateY(14px) scale(.995)}to{opacity:1;transform:none}}
-.dialogue{animation:panelIn .45s cubic-bezier(.22,1.25,.36,1)}
+.dlg-wrap{animation:panelIn .45s cubic-bezier(.22,1.25,.36,1)}
 .quiz-panel{animation:panelIn .45s cubic-bezier(.22,1.25,.36,1)}
 @keyframes panelIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-@media(min-width:900px){.quiz-panel,.dialogue{animation:panelInD .45s cubic-bezier(.22,1.25,.36,1)}@keyframes panelInD{from{opacity:0;transform:translate(-50%,26px)}to{opacity:1;transform:translate(-50%,0)}}}
+@media(min-width:900px){.quiz-panel,.dlg-wrap{animation:panelInD .45s cubic-bezier(.22,1.25,.36,1)}@keyframes panelInD{from{opacity:0;transform:translate(-50%,26px)}to{opacity:1;transform:translate(-50%,0)}}}
 .actor{animation:actorIn .55s cubic-bezier(.22,1.3,.36,1)}
 @keyframes actorIn{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
 #quizActor{animation:actorInQ .55s cubic-bezier(.22,1.3,.36,1)}
@@ -207,8 +211,8 @@ button:active{transform:scale(.96);filter:brightness(1.14);transition-duration:.
 .flash{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .flash:active{cursor:grabbing}
 .gauge i,.bar i{transition:width .65s cubic-bezier(.22,1.2,.36,1)}
-@media(prefers-reduced-motion:reduce){.screen.on,.dialogue,.quiz-panel,.actor,#quizActor,.sheet,.line-text,.feedback{animation:none}button{transition:none}}
-@media(min-width:900px){.key-wrap{flex:none;height:52dvh;padding:16px 22px;gap:14px}.key-bosses{gap:12px}.actor{width:255px}.stage.branching .actor{width:210px}.dialogue,.quiz-panel{left:50%;right:auto;transform:translateX(-50%);width:min(860px,94vw)}.branch{left:50%;right:auto;transform:translateX(-50%);width:min(620px,94vw)}}
+@media(prefers-reduced-motion:reduce){.screen.on,.dlg-wrap,.quiz-panel,.actor,#quizActor,.sheet,.line-text,.feedback{animation:none}button{transition:none}}
+@media(min-width:900px){.key-wrap{flex:none;height:52dvh;padding:16px 22px;gap:14px}.key-bosses{gap:12px}.actor{width:255px}.stage.branching .actor{width:210px}.dlg-wrap,.quiz-panel{left:50%;right:auto;transform:translateX(-50%);width:min(860px,94vw)}.branch{left:50%;right:auto;transform:translateX(-50%);width:min(620px,94vw)}}
 </style>
 </head>
 <body>
@@ -263,16 +267,18 @@ button:active{transform:scale(.96);filter:brightness(1.14);transition-duration:.
     <div class="actor photo" id="novelYukari" role="img" aria-label="星野ゆかり"></div>
     <div class="actor" id="novelActor"></div>
     <div class="branch" id="branchBox" style="display:none"></div>
-    <div class="dialogue" id="dialogueBox">
-      <div class="nameplate" id="nameplate"></div>
-      <p class="line-text" id="lineText"></p>
-      <div class="dlg-tools">
+    <div class="dlg-wrap">
+      <div class="dialogue" id="dialogueBox">
+        <div class="nameplate" id="nameplate"></div>
+        <p class="line-text" id="lineText"></p>
+        <span class="next-hint" aria-hidden="true">▼</span>
+      </div>
+      <nav class="dlg-tools" aria-label="会話の操作">
         <button class="tool-btn" onclick="prevLine(event)">◀ 前へ</button>
         <button class="tool-btn" onclick="showLog(event)">ログ</button>
-        <button class="tool-btn" id="autoBtn" onclick="toggleAuto(event)">自動送り OFF</button>
-        <button class="tool-btn" onclick="skipToCheck(event)">最終確認へ ▶▶</button>
-      </div>
-      <span class="next-hint">▼</span>
+        <button class="tool-btn" id="autoBtn" aria-pressed="false" onclick="toggleAuto(event)">自動送り OFF</button>
+        <button class="tool-btn" onclick="skipToCheck(event)" aria-label="最終確認へ進む">最終確認へ</button>
+      </nav>
     </div>
   </div>
 </section>
@@ -833,9 +839,9 @@ function advanceCheck(){
 }
 function prevLine(ev){ev.stopPropagation();stopAuto();if(branchReply){branchReply=null;branchChoice="";renderLine();return;}if(lineIdx>0){lineIdx--;renderLine();}}
 function skipToCheck(ev){ev.stopPropagation();stopAuto();startChapterCheck();}
-function toggleAuto(ev){ev.stopPropagation();autoOn=!autoOn;$("autoBtn").textContent="自動送り "+(autoOn?"ON":"OFF");
+function toggleAuto(ev){ev.stopPropagation();autoOn=!autoOn;var ab=$("autoBtn");ab.textContent="自動送り "+(autoOn?"ON":"OFF");ab.classList.toggle("on",autoOn);ab.setAttribute("aria-pressed",autoOn?"true":"false");
  if(autoOn){autoTimer=setInterval(function(){var l=chapterLines()[lineIdx];if(!branchReply&&l&&l.b)return;nextLine();},3400);}else stopAuto(true);}
-function stopAuto(keepLabel){if(autoTimer)clearInterval(autoTimer);autoTimer=null;if(!keepLabel){autoOn=false;var b=$("autoBtn");if(b)b.textContent="自動送り OFF";}}
+function stopAuto(keepLabel){if(autoTimer)clearInterval(autoTimer);autoTimer=null;if(!keepLabel){autoOn=false;var b=$("autoBtn");if(b){b.textContent="自動送り OFF";b.classList.remove("on");b.setAttribute("aria-pressed","false");}}}
 function showLog(ev){ev.stopPropagation();stopAuto();
  var html="<h3>会話ログ</h3>";
  if(!logLines.length)html+='<p class="log-line">まだ記録がありません。</p>';
