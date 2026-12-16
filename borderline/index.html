@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+
+
+<script>
+(function(){
+  var PREFIX = "lg-borderline-";
+  function get(k){ try { return localStorage.getItem(PREFIX+k); } catch(e){ return null; } }
+  function set(k,v){ try { localStorage.setItem(PREFIX+k,v); } catch(e){} }
+  function del(k){ try { localStorage.removeItem(PREFIX+k); } catch(e){} }
+  var handlers = {
+      getProgress: function(a){ return {progress: get(a.key||"progress")||""}; },
+      saveProgress: function(a){ set(a.key||"progress", a.value||""); return {ok:true}; },
+      getLibraryRound: function(a){ var d=window.__LIBRARY_DATA||{}; return {entries: d[String(a.round)]||[]}; },
+      searchLibrary: function(a){
+        var d=window.__LIBRARY_DATA||{}, q=(a.query||"").trim(), rows=[], total=0;
+        Object.keys(d).forEach(function(rk){
+          d[rk].forEach(function(e){
+            if (a.section && a.section!=="すべて" && e.s!==a.section) return;
+            if (e.body.indexOf(q)<0 && e.subj.indexOf(q)<0 && e.q.indexOf(Number(q))<0) return;
+            total++;
+            if (rows.length<200){
+              var i=e.body.indexOf(q);
+              rows.push({round:Number(rk),q:e.q,s:e.s,subj:e.subj,ans:e.ans,
+                snippet: i<0 ? e.body.slice(0,90) : e.body.slice(Math.max(0,i-30), i+q.length+60)});
+            }
+          });
+        });
+        return {total:total, rows:rows};
+      },
+      getLibraryEntry: function(a){
+        var d=window.__LIBRARY_DATA||{}, list=d[String(a.round)]||[], found=null;
+        list.forEach(function(e){
+          if (e.q.length===a.q.length && e.q.every(function(n,i){return n===a.q[i];})) found=e;
+        });
+        return {entry: found};
+      }
+    };
+  var origFetch = window.fetch.bind(window);
+  window.fetch = function(input, init){
+    var url = (typeof input === "string") ? input : (input && input.url) || "";
+    if (/\/actions(\?|$)/.test(url) || url.endsWith("/actions")) {
+      var body = {};
+      try { body = JSON.parse((init && init.body) || "{}"); } catch(e){}
+      var fn = handlers[body.action];
+      var data;
+      try { data = fn ? fn(body.args || {}) : { ok: true }; }
+      catch(e){ data = { ok: false, error: String(e) }; }
+      return Promise.resolve(new Response(JSON.stringify({ data: data }),
+        { status: 200, headers: { "content-type": "application/json" } }));
+    }
+    return origFetch(input, init);
+  };
+})();
+</script>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" />
+    <!-- Empty inline icon: stops the browser fetching /favicon.ico, which
+         lives outside the space's routes and fails auth. -->
+    <link rel="icon" href="data:," />
+    <title>数値の境界線（ボーダーライン）</title>
+    
+  <link rel="stylesheet" crossorigin href="./assets/index-c10d4fkg.css?v=20261216"><script>
+async function __loadParts(key,urls){window.__P=window.__P||{};window.__P[key]=[];
+ for(const u of urls){await new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+ const b64=window.__P[key].join('');const bin=atob(b64);const bytes=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ const ds=new DecompressionStream('gzip');
+ const stream=new Blob([bytes]).stream().pipeThrough(ds);
+ return await new Response(stream).text();}
+
+(async()=>{try{const lib=await __loadParts("lib",["./assets/libpart-0.js?v=20261216", "./assets/libpart-1.js?v=20261216", "./assets/libpart-2.js?v=20261216"]);
+ const s=document.createElement("script");s.textContent=lib;document.head.appendChild(s);
+ const code=await __loadParts("main",["./assets/part-0.js?v=20261216", "./assets/part-1.js?v=20261216", "./assets/part-2.js?v=20261216", "./assets/part-3.js?v=20261216"]);
+ const url=URL.createObjectURL(new Blob([code],{type:"text/javascript"}));
+ await import(url);}catch(e){document.body.insertAdjacentHTML("beforeend","<p style=color:#fff;padding:20px>読み込みに失敗しました。再読み込みしてください。</p>");console.error(e);}})();
+</script></head>
+  <body>
+    <div
+      data-generated-space-root=""
+      data-generated-space-slug="satukaguo-shi-gemu-shi-zuo"
+    ></div>
+  </body>
+</html>
