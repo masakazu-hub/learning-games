@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>学習ゲーム</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0b1020;color:#eef2ff;
+    font-family:"Noto Sans JP",system-ui,sans-serif;
+    padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
+  h1{font-size:28px;margin:8px 0 24px}
+  .grid{display:grid;gap:14px;max-width:640px;margin:0 auto}
+  .card{display:block;padding:22px 20px;border:1px solid #2a3560;border-radius:16px;
+    background:#131b36;color:#eef2ff;text-decoration:none;font-size:19px;font-weight:700}
+  .card:active{background:#1b2750}
+</style>
+</head>
+<body>
+  <div class="grid">
+    <h1>学習ゲーム</h1>
+      <a class="card" href="./approach/"><span class="t">合格への接近（アプローチ）</span></a>
+      <a class="card" href="./highway/"><span class="t">知識の高速道路（ハイウェイ）</span></a>
+      <a class="card" href="./dialogue/"><span class="t">必須問題の対話（ダイアログ）</span></a>
+      <a class="card" href="./borderline/"><span class="t">数値の境界線（ボーダーライン）</span></a>
+      <a class="card" href="./invader/"><span class="t">感染の侵入者（インベーダー）</span></a>
+      <a class="card" href="./decipherer/"><span class="t">処方箋の解読者（ディサイファラー）</span></a>
+  </div>
+</body>
+</html>
