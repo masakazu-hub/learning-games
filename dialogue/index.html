@@ -45,7 +45,21 @@
     <link rel="icon" href="data:," />
     <title>必須問題の対話（ダイアログ）</title>
     
-  <link rel="stylesheet" crossorigin href="./assets/index-1ghcdcs6.css?v=20261216"><script type="module" crossorigin src="./assets/index-y08xv1a7.js?v=20261216"></script></head>
+  <link rel="stylesheet" crossorigin href="./assets/index-1m2r1h4g.css?v=20261216b"><script>
+async function __loadParts(key,urls){window.__P=window.__P||{};window.__P[key]=[];
+ for(const u of urls){await new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+ const b64=window.__P[key].join('');const bin=atob(b64);const bytes=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ const ds=new DecompressionStream('gzip');
+ const stream=new Blob([bytes]).stream().pipeThrough(ds);
+ return await new Response(stream).text();}
+
+(async()=>{try{
+const code=await __loadParts("main",["./assets/part-0.js?v=20261216b", "./assets/part-1.js?v=20261216b"]);
+const url=URL.createObjectURL(new Blob([code],{type:"text/javascript"}));
+await import(url);
+}catch(e){document.body.insertAdjacentHTML("beforeend","<p style=color:#fff;padding:20px>読み込みに失敗しました。再読み込みしてください。</p>");console.error(e);}})();
+</script></head>
   <body style="background-color: #060b18">
     <div
       data-generated-space-root=""
