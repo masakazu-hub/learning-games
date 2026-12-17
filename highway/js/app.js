@@ -26,7 +26,7 @@ let INDEX=null,currentPillar=null,course=null,scenes=[],pos=0,log=[],score=0,ans
 const store=JSON.parse(localStorage.getItem("highway-novel-v1")||"{}");
 store.cleared=store.cleared||{};
 function save(){localStorage.setItem("highway-novel-v1",JSON.stringify(store));}
-function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===id));}
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===id));$("app").dataset.screen=id;}
 function setBg(name){$("bg").style.backgroundImage=`url(assets/bg/${name}.webp)`;}
 function setChar(key,expr){const img=$("char");if(!key){img.style.opacity=0;return;}img.src=`assets/chars/${key}-${expr||"normal"}.webp`;img.alt=CAST[key].name;img.style.opacity=1;}
 function shuffle(a,seed){a=a.slice();let s=seed||7;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -147,4 +147,4 @@ document.addEventListener("keydown",e=>{
  if(e.key==="ArrowRight"&&!$("btnNext").disabled)$("btnNext").click();
  if(e.key==="ArrowLeft")$("btnPrev").click();
 });
-setBg("bg-43");setChar("haibara","normal");updateTitleProgress();
+$("app").dataset.screen="title";setBg("bg-43");setChar("haibara","normal");updateTitleProgress();
