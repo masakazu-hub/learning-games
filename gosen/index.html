@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="assets/icon.webp" />
+<title>五千語の迷宮｜用語の解像度 推理ノベル</title>
+<link rel="stylesheet" href="css/style.css?v=20261216-3" />
+</head>
+<body>
+
+<!-- ============ ホーム ============ -->
+<div id="home">
+  <div class="hero">
+    <div class="hero-in">
+      <h1>五千語の迷宮</h1>
+      <p class="lead" style="font-weight:700;color:#ffd98a;margin-bottom:2px">用語の解像度 推理ノベル</p>
+      <p class="lead">薬剤師国家試験の用語集『用語の解像度』の全用語を、コナンたちとの会話で読み解くノベルゲーム。手がかりの「定義」から用語を推理し、「解像度」の決め手まで見抜こう。</p>
+      <div class="stats">
+        <span class="stat">収録用語 <b id="statTotal">―</b> 語</span>
+        <span class="stat"><b>9</b> 科目</span>
+        <span class="stat"><b>82</b> 章（中項目）</span>
+        <span class="stat">★重要 <b id="statStar">―</b> 語</span>
+        <span class="stat">解像度つき <b id="statReso">―</b> 語</span>
+      </div>
+      <div class="cta">
+        <button class="btn primary" id="btnStart">▶ 最初から推理をはじめる</button>
+        <button class="btn gold" id="btnRandom">ランダムで1問</button>
+        <button class="btn" id="btnContinue">つづきから</button>
+      </div>
+      <p class="progline" id="homeProg" style="margin-top:12px"></p>
+      <div style="margin-top:10px">
+        <button class="btn" id="btnReset">はじめから</button>
+        <div id="resetConfirm" class="hidden" style="margin-top:10px;background:rgba(10,14,20,.72);border:1px solid rgba(216,190,130,.5);border-radius:10px;padding:12px 14px;max-width:640px">
+          <p style="margin:0 0 10px;font-size:14px;line-height:1.7;color:#f0e7d2">保存した記録（解決済みの用語と一発正解数）をすべて消して、はじめからにしますか？この操作は取り消せません。</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn primary" id="btnResetYes">記録を消す</button>
+            <button class="btn" id="btnResetNo">キャンセル</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h2 class="sec">科目から選ぶ</h2>
+    <p class="sec-note">『用語の解像度』の並びそのままに、科目 → 中項目（章）→ 用語の順で全用語を収録しています。</p>
+    <div class="subj-grid" id="subjGrid"></div>
+
+    <h2 class="sec">用語を検索する</h2>
+    <p class="sec-note">用語名で全5,715語から検索できます。タップすると、その用語のノベル場面が始まります。</p>
+    <div class="search-row">
+      <input id="searchInput" type="search" placeholder="例　共有結合、ワルファリン、CYP3A4…" autocomplete="off">
+      <button class="btn primary" id="btnSearch">検索</button>
+    </div>
+    <div class="result-list" id="searchResults"></div>
+
+    <h2 class="sec">遊び方 ― すべてに推理あり</h2>
+    <div class="howto">
+      <p style="margin:0">
+      1つの用語につき、推理は最大2段構えです。<br>
+      <b>推理その1「用語を当てろ」</b> ― 相手キャラが、用語名を伏せた「定義」を手がかりとして読み上げます。4つの候補から正しい用語を推理してください。間違えると、ヒントの会話が増えていきます。<br>
+      <b>推理その2「決め手を見抜け」</b> ― 「解像度」が収録されている用語では、正解のあとに決め手当てクイズが出ます。対比・引っかけ・正誤の決め手まで読み解けたら、その用語は解決（クリア）です。<br>
+      小項目の冒頭では、集中講義の「由来と背景」も会話で紹介します。★は集中講義の重要印、「決め手メモ」は『やまかけ』のみに収録された用語です。
+      </p>
+    </div>
+  </div>
+  <footer class="note">
+    出典　『用語の解像度』（第112回薬剤師国家試験対策／集中講義・アプローチ・やまかけの3シリーズ統合本）。定義は集中講義を正とし、「解像度」欄は対比・決め手・引っかけを統合したものです。記録はこのブラウザに保存されます。
+  </footer>
+</div>
+
+<!-- ============ 章リスト ============ -->
+<div id="chapView" class="hidden">
+  <div class="topbar"><div class="topbar-in">
+    <span class="ttl" id="chapTitle">科目</span><span class="sub" id="chapSub"></span>
+    <nav><button class="btn" data-go="home">ホームへ</button></nav>
+  </div></div>
+  <div class="wrap">
+    <p class="crumb"><button data-go="home">科目一覧</button> ＞ <span id="chapCrumb"></span></p>
+    <div class="chap-list" id="chapList"></div>
+  </div>
+</div>
+
+<!-- ============ 用語リスト ============ -->
+<div id="termView" class="hidden">
+  <div class="topbar"><div class="topbar-in">
+    <span class="ttl" id="termTitle">章</span><span class="sub" id="termSub"></span>
+    <nav>
+      <button class="btn primary" id="btnPlayChap">▶ この章を順に推理する</button>
+      <button class="btn" data-go="home">ホームへ</button>
+    </nav>
+  </div></div>
+  <div class="wrap">
+    <p class="crumb"><button data-go="home">科目一覧</button> ＞ <button id="termCrumbChap">章一覧</button> ＞ <span id="termCrumbHere"></span></p>
+    <div class="term-tools">
+      <input id="termFilter" type="search" placeholder="この章の用語を絞り込む" autocomplete="off">
+      <span class="sub" id="termCount" style="color:var(--ink2);font-size:13px"></span>
+    </div>
+    <div class="term-list" id="termList"></div>
+    <div class="pager" id="termPager"></div>
+  </div>
+</div>
+
+<!-- ============ ノベル舞台 ============ -->
+<div id="stage" class="hidden">
+  <div class="stage-top">
+    <span class="where" id="stageWhere"></span>
+    <span class="spacer"></span>
+    <button class="sbtn" id="btnStageList">用語リスト</button>
+    <button class="sbtn" id="btnStageHome">ホーム</button>
+  </div>
+  <div class="stage-mid">
+    <img class="portrait" id="portrait" alt="" width="450" height="768">
+  </div>
+  <div class="stage-bottom">
+    <div class="endpanel hidden" id="endPanel"></div>
+    <div class="choices hidden" id="choices"></div>
+    <div>
+      <span class="nameplate" id="namePlate">江戸川コナン</span>
+      <div class="dlg" id="dlgBox" role="button" tabindex="0" aria-label="セリフを進める">
+        <div class="dlg-text" id="dlgText"></div>
+        <div class="dlg-next" id="dlgNext">▼ タップで進む</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/data-0.js"></script>
+<script src="assets/data-1.js"></script>
+<script src="assets/data-2.js?v=20261217"></script>
+<script src="assets/data-3.js"></script>
+<script src="assets/data-4.js"></script>
+<script src="assets/data-5.js"></script>
+<script src="assets/data-6.js"></script>
+<script src="assets/data-7.js"></script>
+<script src="assets/data-8.js"></script>
+<script src="js/app.js?v=20261216-2"></script>
+</body>
+</html>
